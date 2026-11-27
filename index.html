@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cứu Gốc Tiếng Anh 12 · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+      colors: {
+        bg: '#FAF8F5',
+        ink: '#1A1A1A',
+        muted: '#6B6B6B',
+        line: '#E8E4DC',
+        brand: {
+          50: '#F0FDF9',
+          100: '#D1FAE5',
+          300: '#6EE7B7',
+          500: '#10B981',
+          600: '#059669',
+          700: '#047857'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  .card-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03); }
+  .card-shadow-hover:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04); }
+  .option:hover { background: #F5FBF8; }
+  .option.selected { background: #E6F9F0; border-color: #10B981; }
+  .option.correct { background: #E6F9F0; border-color: #10B981; }
+  .option.wrong { background: #FEE9E9; border-color: #EF4444; }
+  .fade-in { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .lesson-content code { background: #F0F4F2; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; color: #047857; font-weight: 500; }
+  .lesson-content .example { background: #F9FBFA; border-left: 3px solid #10B981; padding: 10px 14px; border-radius: 8px; margin: 10px 0; color: #374151; }
+  .lesson-content h3 { font-size: 1.05rem; font-weight: 700; color: #047857; margin: 16px 0 8px; }
+  .lesson-content h3:first-child { margin-top: 0; }
+  .lesson-content p { margin: 8px 0; }
+  .lesson-content ul { padding-left: 20px; margin: 8px 0; list-style: disc; }
+  .lesson-content li { margin: 4px 0; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+</style>
+</head>
+<body class="bg-bg text-ink antialiased min-h-screen pb-16">
+
+<!-- === BANNER LỖI (chống trắng trang) === -->
+<div id="errorBanner" class="hidden fixed top-3 left-3 right-3 z-50 max-w-2xl mx-auto bg-red-50 border border-red-200 rounded-2xl p-4 card-shadow">
+  <div class="flex items-start gap-3">
+    <div class="text-red-500 text-xl flex-shrink-0">⚠️</div>
+    <div class="flex-1 min-w-0">
+      <div class="font-semibold text-red-800 text-sm">Có lỗi xảy ra</div>
+      <pre id="errorMessage" class="text-xs text-red-700 mt-1 whitespace-pre-wrap break-words font-mono"></pre>
+    </div>
+    <button onclick="document.getElementById('errorBanner').classList.add('hidden')" class="text-red-400 hover:text-red-600 text-xl leading-none flex-shrink-0">×</button>
+  </div>
+</div>
+
+<!-- === APP === -->
+<div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
+
+  <header class="mb-8">
+    <div class="flex items-center gap-3 mb-2">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white text-lg font-bold shadow-md">C</div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Cứu Gốc Tiếng Anh 12</h1>
+        <p class="text-xs sm:text-sm text-muted">Bám sát SGK Kết nối tri thức · Lộ trình 5 Task</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="globalProgress" class="mb-6 bg-white border border-line rounded-2xl p-4 card-shadow">
+    <div class="flex items-center justify-between mb-2">
+      <div class="text-xs font-semibold text-muted uppercase tracking-wider">Tổng tiến độ</div>
+      <div id="globalProgressText" class="text-sm font-bold text-brand-600">0/5 hoàn thành</div>
+    </div>
+    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+      <div id="globalProgressBar" class="h-full bg-gradient-to-r from-brand-500 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- TASK LIST VIEW -->
+  <div id="taskListView">
+    <div class="flex items-center justify-between mb-3 px-1">
+      <h2 class="text-base font-bold text-ink">📋 Lộ trình của bạn</h2>
+      <button id="resetProgressBtn" class="text-xs text-muted hover:text-red-500 transition">Reset tiến độ</button>
+    </div>
+    <div id="taskListContainer" class="flex flex-col gap-3"></div>
+  </div>
+
+  <!-- LESSON VIEW -->
+  <div id="lessonView" class="hidden">
+    <div class="flex items-center justify-between mb-4">
+      <button id="backToTasksBtn" class="flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Quay lại
+      </button>
+      <div id="lessonTaskBadge" class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">Task</div>
+    </div>
+
+    <h2 id="lessonTaskTitle" class="text-lg sm:text-xl font-bold mb-4"></h2>
+
+    <div id="lessonContent" class="bg-white border border-line rounded-2xl p-5 sm:p-6 card-shadow lesson-content text-sm leading-relaxed mb-5"></div>
+
+    <!-- Q&A -->
+    <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 card-shadow mb-5">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-7 h-7 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600">💬</div>
+        <div class="font-bold text-sm">Chưa hiểu? Hỏi giải thích</div>
+      </div>
+      <div id="qaSuggestions" class="flex flex-wrap gap-2 mb-3"></div>
+      <div class="flex gap-2">
+        <input id="qaInput" type="text" placeholder="Nhập câu hỏi tự do..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-gray-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition">
+        <button id="qaSendBtn" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 active:scale-95 transition">Gửi</button>
+      </div>
+      <div id="qaAnswer" class="hidden mt-3 p-3.5 rounded-xl bg-purple-50 border border-purple-100 text-sm text-gray-700 fade-in"></div>
+      <div class="mt-3 pt-3 border-t border-line">
+        <details class="text-xs">
+          <summary class="text-muted cursor-pointer hover:text-ink font-medium">Tuỳ chọn: Gắn API AI (OpenAI)</summary>
+          <div class="mt-2 flex gap-2">
+            <input id="apiKeyInput" type="password" placeholder="sk-..." class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-line bg-gray-50 text-xs outline-none focus:border-brand-500">
+            <button id="saveApiKeyBtn" class="px-3 py-2 rounded-lg bg-gray-800 text-white text-xs font-semibold hover:bg-gray-900 transition">Lưu</button>
+          </div>
+          <p class="text-[11px] text-muted mt-1.5">Chưa có key → app dùng bộ giải thích mẫu có sẵn (vẫn hoạt động tốt).</p>
+        </details>
+      </div>
+    </div>
+
+    <button id="startTestBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white font-bold shadow-md hover:shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+      Làm bài test cuối Task (6 câu)
+    </button>
+
+    <div id="testPanel" class="hidden mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold">📝 Bài test</h3>
+        <div id="testProgressLabel" class="text-xs font-semibold text-muted">0/6</div>
+      </div>
+      <div id="questionsContainer" class="flex flex-col gap-4"></div>
+      <div class="flex flex-col sm:flex-row gap-2 mt-5">
+        <button id="submitTestBtn" class="flex-1 py-3 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 active:scale-[0.98] transition">Nộp bài & Chấm điểm</button>
+        <button id="retryTestBtn" class="hidden flex-1 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold hover:bg-gray-200 active:scale-[0.98] transition">🔄 Làm lại test</button>
+      </div>
+      <div id="testResult" class="mt-5"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   TOÀN BỘ DỮ LIỆU TASKS - dễ dàng chỉnh sửa / mở rộng
+   Mỗi Task gồm: id, icon, title, desc, lesson (HTML), explanations, questions[]
+   ============================================================ */
+const TASKS = [
+  /* ---------------- TASK 1 ---------------- */
+  {
+    id: 'task1',
+    icon: '⚖️',
+    title: `Task 1: Các thể loại so sánh Lớp 12`,
+    desc: `So sánh hơn/nhất, so sánh kép (càng...càng...), so sánh đồng tiến và bẫy hay gặp`,
+    lesson: `
+      <h3>📖 Ôn nhanh nền tảng so sánh</h3>
+      <p><strong>1. So sánh hơn:</strong> <code>adj/adv + -er + than</code> (tính từ ngắn) hoặc <code>more + adj/adv + than</code> (tính từ dài).</p>
+      <div class="example">She is taller than me. / This book is more interesting than that one.</div>
+      <p><strong>2. So sánh nhất:</strong> <code>the + adj/adv + -est</code> hoặc <code>the most + adj/adv</code>.</p>
+      <div class="example">He is the tallest in the class. / It is the most beautiful dress.</div>
+
+      <h3>🔥 Trọng tâm Lớp 12</h3>
+      <p><strong>a) So sánh lặp – sự thay đổi liên tục:</strong></p>
+      <ul>
+        <li><code>adj/adv-er and adj/adv-er</code> → ngày càng... (tính từ ngắn)</li>
+        <li><code>more and more + adj/adv</code> → ngày càng... (tính từ dài)</li>
+        <li><code>more/fewer/less and more/fewer/less + N</code> → ngày càng nhiều/ít + danh từ</li>
+      </ul>
+      <div class="example">The city is getting <strong>bigger and bigger</strong>.<br>English is becoming <strong>more and more</strong> important.<br>We have <strong>more and more</strong> homework.</div>
+
+      <p><strong>b) So sánh đồng tiến ("càng... càng..."):</strong></p>
+      <ul>
+        <li><code>The + so sánh hơn + S + V, the + so sánh hơn + S + V</code></li>
+        <li>Biến thể với danh từ: <code>The more/less/fewer + N + S + V, the more/less/fewer + N + S + V</code></li>
+      </ul>
+      <div class="example"><strong>The more</strong> you practice, <strong>the better</strong> you become.<br><strong>The less</strong> you worry, <strong>the happier</strong> you are.</div>
+
+      <p><strong>c) Bẫy hay gặp:</strong></p>
+      <ul>
+        <li>Nhấn mạnh so sánh hơn: thêm <code>much / far / a lot / a little</code> trước so sánh hơn.</li>
+        <li>Dùng <code>that / those of</code> để tránh lặp danh từ.</li>
+      </ul>
+      <div class="example">This car is <strong>much</strong> more expensive than that one.<br>The population of Hanoi is larger than <strong>that of</strong> Da Nang.</div>
+    `,
+    explanations: [
+      { q: `Giải thích dễ hiểu hơn`, a: `So sánh kép = "càng... càng...". Ví dụ: "The more you learn, the smarter you get" = Bạn càng học nhiều, bạn càng thông minh. Cấu trúc luôn là: The + so sánh hơn + S + V, the + so sánh hơn + S + V.` },
+      { q: `Cho thêm ví dụ ngắn`, a: `So sánh lặp: "It is getting colder and colder" (trời ngày càng lạnh). So sánh đồng tiến: "The earlier you sleep, the healthier you are" (bạn càng ngủ sớm, càng khoẻ).` },
+      { q: `Phân tích cấu trúc/công thức`, a: `Công thức so sánh kép: The + (so sánh hơn) + chủ ngữ + động từ, the + (so sánh hơn) + chủ ngữ + động từ. Nếu có danh từ: The more/less/fewer + N + S + V... Ví dụ: "The more money he earns, the more he spends."` }
+    ],
+    questions: [
+      { id: 't1q1', text: `Chọn dạng đúng: "The city is becoming ___."`, options: ['bigger and bigger', 'more big and more big', 'big and big', 'the biggest'], answer: 0, explain: `Tính từ ngắn "big" dùng so sánh lặp: bigger and bigger.` },
+      { id: 't1q2', text: `"___ you study, ___ you will pass." (càng...càng)`, options: ['The harder / the easier', 'Harder / easier', 'The hard / the easy', 'More hard / more easy'], answer: 0, explain: `Cấu trúc: The + so sánh hơn + S + V, the + so sánh hơn + S + V.` },
+      { id: 't1q3', text: `Chọn câu đúng với "more and more":`, options: ['English is becoming more and more important.', 'English is becoming important and important.', 'English is becoming more important and more.', 'English becomes more important more.'], answer: 0, explain: `Tính từ dài dùng "more and more + adj".` },
+      { id: 't1q4', text: `"This book is ___ interesting than that one." (nhấn mạnh)`, options: ['much more', 'more much', 'very more', 'too more'], answer: 0, explain: `Dùng "much / far / a lot" trước so sánh hơn để nhấn mạnh.` },
+      { id: 't1q5', text: `Câu nào đúng để tránh lặp danh từ?`, options: ['The population of Hanoi is larger than Da Nang.', 'The population of Hanoi is larger than that of Da Nang.', 'The population of Hanoi is larger than those of Da Nang.', 'The population of Hanoi is more large than Da Nang.'], answer: 1, explain: `Dùng "that of" thay cho "the population of" để tránh lặp.` },
+      { id: 't1q6', text: `"We have ___ homework than before." (ngày càng ít)`, options: ['fewer and fewer', 'less and less', 'few and few', 'little and little'], answer: 1, explain: `"Homework" không đếm được nên dùng "less and less".` },
+      { id: 't1q7', text: `Chọn câu so sánh kép đúng:`, options: ['The more you practice, the better you become.', 'More you practice, better you become.', 'The most you practice, the best you become.', 'You practice more, you become better.'], answer: 0, explain: `Đúng cấu trúc: The + so sánh hơn + S + V, the + so sánh hơn + S + V.` },
+      { id: 't1q8', text: `Tìm lỗi sai: "She is more taller than her sister."`, options: ['She is', 'more taller', 'than', 'her sister'], answer: 1, explain: `"Tall" là tính từ ngắn, dùng "taller", không dùng "more taller".` },
+      { id: 't1q9', text: `"The ___ we leave, the ___ we arrive."`, options: ['early / soon', 'earlier / sooner', 'more early / more soon', 'earliest / soonest'], answer: 1, explain: `So sánh kép dùng so sánh hơn: earlier / sooner.` },
+      { id: 't1q10', text: `"Prices are getting ___." (ngày càng cao)`, options: ['higher and higher', 'more high and more high', 'high and high', 'the highest'], answer: 0, explain: `"High" là tính từ ngắn nên dùng "higher and higher".` },
+      { id: 't1q11', text: `Câu nào SAI?`, options: ['The more you eat, the fatter you get.', 'The less you smoke, the healthier you are.', 'The more careful you drive, the fewer accidents happen.', 'The more you study, the more smarter you are.'], answer: 3, explain: `Không dùng "more smarter" (vừa more vừa -er). Chỉ dùng "the smarter".` },
+      { id: 't1q12', text: `"___ money he earns, ___ he spends."`, options: ['The more / the more', 'More / more', 'The most / the most', 'Much / much'], answer: 0, explain: `So sánh đồng tiến với danh từ: The more + N + S + V, the more + S + V.` },
+      { id: 't1q13', text: `"Her English is getting ___." (ngày càng tốt hơn)`, options: ['better and better', 'good and good', 'more good and more good', 'the best and the best'], answer: 0, explain: `"Good" có so sánh hơn là "better" nên dùng "better and better".` },
+      { id: 't1q14', text: `Câu nào dùng "a little" đúng để nhấn mạnh?`, options: ['This one is a little cheaper than that one.', 'This one is a little cheap than that one.', 'This one is cheaper a little than that one.', 'This one is more a little cheap than that one.'], answer: 0, explain: `"A little" đứng trước so sánh hơn: a little cheaper.` },
+      { id: 't1q15', text: `"The ___ the problem, the ___ it is to solve."`, options: ['simpler / easier', 'simple / easy', 'more simple / more easy', 'simplest / easiest'], answer: 0, explain: `So sánh kép với tính từ ngắn: simpler / easier.` }
+    ]
+  },
+
+  /* ---------------- TASK 2 ---------------- */
+  {
+    id: 'task2',
+    icon: '⏳',
+    title: `Task 2: Thì cơ bản & Hiện tại hoàn thành`,
+    desc: `Dấu hiệu nhận biết, phân biệt quá khứ đơn / hiện tại hoàn thành, "this is the first time..."`,
+    lesson: `
+      <h3>📖 Ôn nhanh các thì nền tảng</h3>
+      <p><strong>1. Quá khứ đơn:</strong> hành động đã kết thúc hoàn toàn trong quá khứ.</p>
+      <div class="example">I <strong>went</strong> to school yesterday. / She <strong>visited</strong> her grandma last week.</div>
+
+      <p><strong>2. Quá khứ tiếp diễn:</strong> hành động đang xảy ra tại một thời điểm trong quá khứ.</p>
+      <div class="example">At 8pm yesterday, I <strong>was watching</strong> TV.</div>
+
+      <p><strong>3. Hiện tại hoàn thành:</strong> hành động bắt đầu trong quá khứ, kéo dài đến hiện tại hoặc có kết quả ở hiện tại.</p>
+      <div class="example">I <strong>have lived</strong> here for 5 years. / She <strong>has finished</strong> her homework.</div>
+
+      <h3>🔥 Trọng tâm Lớp 12</h3>
+      <ul>
+        <li><code>This is the first/second time + S + have/has + V3/ed</code> → Đây là lần đầu/thứ hai... ai đó làm gì</li>
+        <li><code>so far / up to now / lately / recently</code> → thường đi với hiện tại hoàn thành.</li>
+        <li><code>for + khoảng thời gian</code> / <code>since + mốc thời gian</code></li>
+      </ul>
+      <div class="example">This is the first time I <strong>have visited</strong> Hue.<br>So far, he <strong>has completed</strong> three projects.<br>I have studied English <strong>for</strong> 10 years / <strong>since</strong> 2015.</div>
+
+      <p><strong>Bẫy hay gặp:</strong></p>
+      <ul>
+        <li><strong>Yesterday, last, ago</strong> → chỉ dùng quá khứ đơn, KHÔNG dùng hiện tại hoàn thành.</li>
+        <li><strong>Since / for + HTHT</strong>: "I have known her since 2020" (không dùng "I know").</li>
+      </ul>
+    `,
+    explanations: [
+      { q: `Giải thích dễ hiểu hơn`, a: `Hiện tại hoàn thành = hành động bắt đầu trong quá khứ nhưng còn liên quan tới hiện tại. Ví dụ: "I have lost my keys" = tôi đã mất chìa khoá (và hiện giờ vẫn chưa tìm thấy).` },
+      { q: `Cho thêm ví dụ ngắn`, a: `"This is the second time I have eaten sushi" (Đây là lần thứ hai tôi ăn sushi). "Up to now, she has written 5 books" (Đến giờ cô ấy đã viết 5 cuốn sách).` },
+      { q: `Phân tích cấu trúc/công thức`, a: `Công thức HTHT: S + have/has + V3/ed. Dấu hiệu: for, since, already, yet, ever, never, so far, up to now, lately, recently, this is the first/second time...` }
+    ],
+    questions: [
+      { id: 't2q1', text: `"This is the first time I ___ this dish."`, options: ['eat', 'ate', 'have eaten', 'am eating'], answer: 2, explain: `Cấu trúc "This is the first time + S + have/has + V3/ed".` },
+      { id: 't2q2', text: `Dấu hiệu nào KHÔNG đi với hiện tại hoàn thành?`, options: ['so far', 'up to now', 'yesterday', 'recently'], answer: 2, explain: `"Yesterday" là dấu hiệu quá khứ đơn, không dùng HTHT.` },
+      { id: 't2q3', text: `"She ___ here for 5 years."`, options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, explain: `"For 5 years" là dấu hiệu HTHT: has lived.` },
+      { id: 't2q4', text: `"At 8pm yesterday, I ___ TV."`, options: ['watch', 'watched', 'was watching', 'have watched'], answer: 2, explain: `Hành động đang xảy ra tại thời điểm cụ thể trong QK → quá khứ tiếp diễn.` },
+      { id: 't2q5', text: `Câu nào đúng?`, options: ['I have seen him yesterday.', 'I saw him yesterday.', 'I have saw him yesterday.', 'I seen him yesterday.'], answer: 1, explain: `"Yesterday" → quá khứ đơn: I saw him yesterday.` },
+      { id: 't2q6', text: `"So far, he ___ three projects."`, options: ['completes', 'completed', 'has completed', 'is completing'], answer: 2, explain: `"So far" → hiện tại hoàn thành.` },
+      { id: 't2q7', text: `"Since 2020, she ___ in Hanoi."`, options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, explain: `"Since + mốc thời gian" → HTHT.` },
+      { id: 't2q8', text: `Tìm lỗi sai: "I have known her since 5 years."`, options: ['have known', 'her', 'since', '5 years'], answer: 2, explain: `Sai giới từ: phải là "for 5 years" (khoảng thời gian), "since 2020" (mốc thời gian).` },
+      { id: 't2q9', text: `"Up to now, they ___ many books."`, options: ['read', 'are reading', 'have read', 'were reading'], answer: 2, explain: `"Up to now" → HTHT.` },
+      { id: 't2q10', text: `"This is the second time she ___ this song."`, options: ['sings', 'sang', 'has sung', 'is singing'], answer: 2, explain: `Cấu trúc "This is the second time + S + has/have + V3/ed".` },
+      { id: 't2q11', text: `Câu nào SAI?`, options: ['I have lived here for 10 years.', 'I have lived here since 2013.', 'I lived here since 2013.', 'I lived here in 2013.'], answer: 2, explain: `"Since 2013" phải đi với HTHT: "I have lived here since 2013".` },
+      { id: 't2q12', text: `"He ___ to school yesterday."`, options: ['goes', 'went', 'has gone', 'is going'], answer: 1, explain: `"Yesterday" → quá khứ đơn: went.` },
+      { id: 't2q13', text: `"While I was cooking, the phone ___."`, options: ['rings', 'rang', 'has rung', 'is ringing'], answer: 1, explain: `Hành động xen vào hành động đang xảy ra trong QK → quá khứ đơn: rang.` },
+      { id: 't2q14', text: `"Lately, she ___ a lot of weight."`, options: ['loses', 'lost', 'has lost', 'is losing'], answer: 2, explain: `"Lately" → HTHT: has lost.` },
+      { id: 't2q15', text: `"It is the third time I ___ this movie."`, options: ['see', 'saw', 'have seen', 'am seeing'], answer: 2, explain: `"It is the third time + S + have/has + V3/ed".` }
+    ]
+  },
+
+  /* ---------------- TASK 3 ---------------- */
+  {
+    id: 'task3',
+    icon: '🔧',
+    title: `Task 3: Câu bị động & Bị động truyền khiến`,
+    desc: `Bị động cơ bản các thì và cấu trúc "have/get + O + V3/ed"`,
+    lesson: `
+      <h3>📖 Câu bị động cơ bản</h3>
+      <p>Công thức chung: <code>be + V3/ed</code> (chia "be" theo thì của câu chủ động).</p>
+      <div class="example">They <strong>built</strong> this house in 1990. → This house <strong>was built</strong> in 1990.<br>Someone <strong>has stolen</strong> my bike. → My bike <strong>has been stolen</strong>.</div>
+
+      <p><strong>Các thì thường gặp:</strong></p>
+      <ul>
+        <li>Hiện tại đơn: <code>am/is/are + V3/ed</code></li>
+        <li>Quá khứ đơn: <code>was/were + V3/ed</code></li>
+        <li>Hiện tại hoàn thành: <code>have/has been + V3/ed</code></li>
+        <li>Tương lai đơn: <code>will be + V3/ed</code></li>
+        <li>Đang xảy ra: <code>am/is/are being + V3/ed</code></li>
+      </ul>
+
+      <h3>🔥 Bị động truyền khiến (Causative)</h3>
+      <p><code>have / get + O + V3/ed</code> → nhờ ai làm gì cho mình (thường là dịch vụ).</p>
+      <div class="example">I <strong>had my hair cut</strong> yesterday. (Tôi đi cắt tóc - nhờ người khác cắt)<br>She <strong>got her car repaired</strong>. (Cô ấy đi sửa xe)</div>
+      <p><strong>Phân biệt:</strong></p>
+      <ul>
+        <li><code>have + O + V3/ed</code> → nhờ ai làm gì (O là vật).</li>
+        <li><code>have + O + V</code> (không chia) → nhờ ai làm gì (O là người). Ví dụ: I had the plumber <strong>fix</strong> the pipe.</li>
+      </ul>
+    `,
+    explanations: [
+      { q: `Giải thích dễ hiểu hơn`, a: `Bị động nghĩa là "bị/được làm gì", không phải tự mình làm. Câu chủ động: "Nam ăn táo" → Bị động: "Quả táo được ăn (bởi Nam)". Cấu trúc: be + V3/ed.` },
+      { q: `Cho thêm ví dụ ngắn`, a: `"The room is cleaned every day" (phòng được dọn mỗi ngày). "I had my phone repaired" (tôi mang điện thoại đi sửa). "She got her nails done" (cô ấy đi làm móng).` },
+      { q: `Phân tích cấu trúc/công thức`, a: `Bị động cơ bản: S + be + V3/ed (+ by O). Causative: S + have/get + O + V3/ed. Phân biệt: "have sb do sth" (nhờ ai làm) vs "have sth done" (nhờ ai làm cái gì đó cho mình).` }
+    ],
+    questions: [
+      { id: 't3q1', text: `Bị động của "They built this house in 1990":`, options: ['This house is built in 1990.', 'This house was built in 1990.', 'This house has built in 1990.', 'This house built in 1990.'], answer: 1, explain: `Quá khứ đơn bị động: was/were + V3/ed → was built.` },
+      { id: 't3q2', text: `"Someone has stolen my bike." → Bị động:`, options: ['My bike has stolen.', 'My bike has been stolen.', 'My bike was stolen.', 'My bike is stolen.'], answer: 1, explain: `HTHT bị động: has/have been + V3/ed.` },
+      { id: 't3q3', text: `"People speak English all over the world." → Bị động:`, options: ['English speaks all over the world.', 'English is spoken all over the world.', 'English was spoken all over the world.', 'English has spoken all over the world.'], answer: 1, explain: `Hiện tại
