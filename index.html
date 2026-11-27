@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Cứu Gốc Tiếng Anh 12 · Học nhẹ nhàng</title>
+<style>
+/* ============================================================
+   BIẾN MÀU & RESET
+   ============================================================ */
+:root{
+  --bg-cream:#fef9f0;
+  --mint:#d9f0e8;
+  --mint-soft:#eaf7f1;
+  --pink:#fde2e4;
+  --butter:#fff6d6;
+  --lavender:#ececfa;
+  --text:#3f4a4a;
+  --text-soft:#6b7776;
+  --primary:#8fcbb8;
+  --primary-dark:#6fb59f;
+  --primary-light:#c8e6d9;
+  --border:#e6eeea;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.04);
+  --shadow-md:0 8px 24px rgba(0,0,0,.06);
+  --radius-md:14px;
+  --radius-lg:20px;
+  --radius-pill:999px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{overflow-x:hidden;}
+body{
+  font-family:'Segoe UI','Quicksand',system-ui,-apple-system,sans-serif;
+  background:linear-gradient(180deg,#fef9f0 0%,#f5fbf7 100%);
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+  padding:20px 14px 60px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app{max-width:880px;margin:0 auto;width:100%;}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{text-align:center;margin-bottom:20px;padding:0 6px;}
+header h1{
+  font-size:clamp(1.4rem,4.5vw,2rem);
+  font-weight:800;
+  color:#4b6a60;
+  letter-spacing:-.4px;
+  line-height:1.25;
+}
+header p{
+  color:var(--text-soft);
+  font-size:clamp(.8rem,2.6vw,.92rem);
+  margin-top:4px;
+}
+
+/* ============================================================
+   GLOBAL PROGRESS
+   ============================================================ */
+.global-progress{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius-pill);
+  padding:10px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.85rem;
+  margin-bottom:18px;
+  box-shadow:var(--shadow-sm);
+  flex-wrap:wrap;gap:6px;
+}
+.global-progress strong{color:#3e6b5a;}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card{
+  background:#fff;
+  border-radius:var(--radius-lg);
+  padding:clamp(16px,3.5vw,24px);
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+}
+
+/* ============================================================
+   TASK LIST
+   ============================================================ */
+.section-title{
+  font-size:clamp(1.05rem,3.4vw,1.25rem);
+  color:#3e5e55;margin-bottom:14px;font-weight:700;
+}
+
+.task-list{display:flex;flex-direction:column;gap:12px;}
+
+.task-item{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:16px 18px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  transition:transform .18s ease,box-shadow .2s ease,border-color .2s;
+  cursor:pointer;
+  position:relative;
+}
+.task-item:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--primary-light);
+}
+.task-item:active{transform:translateY(0);}
+.task-item.completed{
+  background:linear-gradient(180deg,#f5fdf9,#fff);
+  border-color:#bfe4d3;
+}
+
+.task-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--mint);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;flex-shrink:0;
+  border:1px solid var(--border);
+}
+.task-item.completed .task-icon{background:var(--primary-light);}
+
+.task-info{flex:1;min-width:160px;}
+.task-title{
+  font-weight:700;font-size:clamp(.92rem,2.8vw,1.02rem);
+  color:#34544b;line-height:1.3;margin-bottom:3px;
+}
+.task-desc{
+  font-size:.8rem;color:var(--text-soft);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.task-status{
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  font-size:.78rem;
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+.badge{
+  padding:4px 12px;border-radius:var(--radius-pill);
+  font-size:.72rem;font-weight:600;white-space:nowrap;
+  border:1px solid transparent;
+  display:inline-block;
+}
+.badge.new{background:var(--butter);color:#8a6d1c;border-color:#f0e0a0;}
+.badge.progress{background:var(--pink);color:#a44a58;border-color:#f3c6cc;}
+.badge.done{background:var(--primary-light);color:#2e6b5a;border-color:#a7d8c3;}
+.badge.score{background:var(--lavender);color:#5a5a9a;border-color:#d0d0ec;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+button,.btn{
+  font-family:inherit;
+  border:1px solid transparent;
+  border-radius:12px;
+  padding:10px 20px;
+  font-weight:600;font-size:.9rem;
+  cursor:pointer;
+  background:var(--primary);
+  color:#2f4e46;
+  transition:transform .15s ease,background .2s ease,box-shadow .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  line-height:1.2;
+}
+button:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 10px rgba(111,181,159,.25);}
+button:active{transform:translateY(0) scale(.98);}
+
+button.secondary{background:var(--pink);color:#7a3e4a;border-color:#f3c6cc;}
+button.secondary:hover{background:#f8cfd2;}
+
+button.ghost{background:#fff;border:1px solid var(--border);color:#3e6b5e;box-shadow:none;}
+button.ghost:hover{background:var(--mint-soft);border-color:var(--primary-light);}
+
+button.small{padding:7px 14px;font-size:.8rem;border-radius:10px;}
+
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;}
+
+/* ============================================================
+   LESSON VIEW
+   ============================================================ */
+.lesson-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:14px;gap:10px;flex-wrap:wrap;
+}
+.lesson-header h2{font-size:clamp(1rem,3.4vw,1.2rem);color:#3e5e55;line-height:1.3;}
+
+.lesson-content{
+  background:var(--mint-soft);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:18px 20px;
+  font-size:.92rem;line-height:1.75;color:#2d4a42;
+  margin-bottom:16px;
+}
+.lesson-content h3{font-size:1.05rem;margin-bottom:8px;color:#2b5d4e;}
+.lesson-content p{margin-bottom:8px;}
+.lesson-content ul{padding-left:22px;margin:8px 0;}
+.lesson-content li{margin-bottom:4px;}
+.lesson-content .example{
+  background:#fff;border-left:4px solid var(--primary);
+  border-radius:10px;padding:10px 14px;margin:10px 0;
+  font-style:italic;color:#3e6b5e;font-size:.88rem;
+}
+.lesson-content code{
+  background:#fff;padding:1px 6px;border-radius:6px;
+  color:#a44a58;font-size:.88em;
+}
+
+/* ============================================================
+   QA BOX
+   ============================================================ */
+.qa-box{
+  background:var(--lavender);
+  border:1px solid #d8d8ec;
+  border-radius:var(--radius-md);
+  padding:16px;margin-top:14px;
+}
+.qa-title{font-weight:700;margin-bottom:8px;color:#4a4a7a;font-size:.92rem;}
+.qa-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.qa-suggestions button{
+  background:#fff;border:1px solid #d8d8ec;
+  padding:6px 14px;font-size:.78rem;font-weight:500;
+  color:#5a5a7a;box-shadow:none;border-radius:var(--radius-pill);
+}
+.qa-suggestions button:hover{background:#f4f4ff;transform:translateY(-1px);}
+.qa-input-row{display:flex;gap:8px;}
+.qa-input-row input{
+  flex:1;padding:10px 16px;border-radius:var(--radius-pill);
+  border:1px solid #d0d0e0;background:#fff;
+  font-family:inherit;font-size:.88rem;outline:none;
+  transition:border .2s,box-shadow .2s;min-width:0;
+}
+.qa-input-row input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #d9f0e8aa;}
+.qa-answer{
+  background:#fff;border-radius:10px;padding:12px 16px;
+  margin-top:10px;font-size:.88rem;color:#3f4a6a;
+  border-left:4px solid #b7b7e0;
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   TEST
+   ============================================================ */
+.test-panel{margin-top:18px;}
+.test-panel h3{font-size:1.05rem;margin-bottom:12px;color:#3e5e55;}
+
+.question-block{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:16px 18px;
+  margin-bottom:12px;
+}
+.question-num{
+  display:inline-block;background:var(--mint);color:#2e6b5a;
+  font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:var(--radius-pill);
+  margin-bottom:6px;
+}
+.question-text{font-weight:600;font-size:.95rem;margin-bottom:12px;color:#2e4a42;line-height:1.5;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.option{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:10px;
+  background:#f9fafb;cursor:pointer;
+  border:1px solid var(--border);
+  transition:background .15s,border-color .15s,transform .1s;
+  font-size:.88rem;
+}
+.option:hover{background:var(--mint-soft);border-color:var(--primary-light);}
+.option.selected{background:var(--mint);border-color:var(--primary);}
+.option.correct-answer{background:#dff5e5;border-color:#8fd0a3;}
+.option.wrong-answer{background:#fde8e8;border-color:#f0b8b8;}
+.option input{accent-color:var(--primary-dark);width:17px;height:17px;flex-shrink:0;}
+
+.feedback{
+  margin-top:8px;padding:8px 14px;border-radius:10px;
+  font-size:.82rem;line-height:1.5;
+}
+.feedback.correct{background:#e2f5e9;color:#2e6b4a;}
+.feedback.wrong{background:#fde8e8;color:#a44a4a;}
+
+.test-result-box{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:18px;
+  margin-top:14px;
+}
+.result-score{
+  font-size:1.4rem;font-weight:800;color:#3e6b5a;
+  margin-bottom:6px;
+}
+.result-score.pass{color:#2e8b57;}
+.result-score.fail{color:#c05353;}
+
+/* ============================================================
+   NAV ROW
+   ============================================================ */
+.nav-row{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-top:16px;align-items:center;
+  justify-content:space-between;
+}
+
+.hidden{display:none!important;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:540px){
+  body{padding:14px 10px 40px;}
+  .task-status{flex-direction:row;align-items:center;width:100%;justify-content:space-between;}
+  .qa-input-row{flex-direction:column;}
+  .qa-input-row button{width:100%;}
+  .nav-row{flex-direction:column-stretch;}
+  .nav-row button{width:100%;}
+}
+@media(max-height:500px) and (orientation:landscape){
+  body{padding:10px 20px 30px;}
+  header h1{font-size:1.3rem;}
+  header p{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🌱 Cứu Gốc Tiếng Anh 12</h1>
+    <p>Học nhẹ nhàng · Hiểu sâu · Bám sát SGK Kết nối tri thức</p>
+  </header>
+
+  <div class="global-progress">
+    <span>📚 Tổng tiến độ</span>
+    <span id="globalProgressText"><strong>0/5</strong> Task hoàn thành</span>
+  </div>
+
+  <div id="mainView" class="card">
+    <div id="taskListView">
+      <h2 class="section-title">📋 Lộ trình của bạn</h2>
+      <div class="task-list" id="taskListContainer"></div>
+    </div>
+
+    <div id="lessonView" class="hidden">
+      <div class="lesson-header">
+        <h2 id="lessonTaskTitle">Task</h2>
+        <button class="ghost small" id="backToTasksBtn">← Quay lại</button>
+      </div>
+      <div id="lessonContent" class="lesson-content"></div>
+
+      <div class="qa-box">
+        <div class="qa-title">💬 Chưa hiểu? Hỏi giải thích</div>
+        <div class="qa-suggestions" id="qaSuggestions"></div>
+        <div class="qa-input-row">
+          <input type="text" id="qaInput" placeholder="Nhập câu hỏi của bạn...">
+          <button id="qaSendBtn" class="small">Gửi</button>
+        </div>
+        <div id="qaAnswer" class="qa-answer hidden"></div>
+      </div>
+
+      <div style="margin-top:18px;text-align:center;">
+        <button id="startTestBtn" class="secondary">📝 Làm bài test cuối Task</button>
+      </div>
+
+      <div id="testPanel" class="test-panel hidden">
+        <h3>📝 Bài test</h3>
+        <div id="questionsContainer"></div>
+        <div class="nav-row">
+          <button id="submitTestBtn">Nộp bài & Chấm điểm</button>
+          <button id="retryTestBtn" class="ghost hidden">🔄 Làm lại test</button>
+        </div>
+        <div id="testResult"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   PHẦN 1: DỮ LIỆU TASKS (dễ dàng chỉnh sửa / mở rộng)
+   ============================================================ */
+const DEFAULT_TASKS = [
+  {
+    id: 'task1',
+    icon: '⚖️',
+    title: 'Task 1: Các thể loại so sánh Lớp 12',
+    desc: 'So sánh hơn/nhất, so sánh kép (càng...càng...), so sánh đồng tiến',
+    lesson: `
+      <h3>📖 Ôn nhanh nền tảng so sánh</h3>
+      <p><strong>1. So sánh hơn:</strong> <code>adj/adv + -er + than</code> (ngắn) hoặc <code>more + adj/adv + than</code> (dài).</p>
+      <div class="example">She is taller than me. / This book is more interesting than that one.</div>
+      <p><strong>2. So sánh nhất:</strong> <code>the + adj/adv + -est</code> hoặc <code>the most + adj/adv</code>.</p>
+      <div class="example">He is the tallest in the class. / It's the most beautiful dress.</div>
+
+      <h3>🔥 Trọng tâm Lớp 12</h3>
+      <p><strong>a) So sánh lặp – diễn tả sự thay đổi liên tục:</strong></p>
+      <ul>
+        <li><code>adj/adv-er and adj/adv-er</code> → <em>ngày càng...</em> (tính từ ngắn)</li>
+        <li><code>more and more + adj/adv</code> → <em>ngày càng...</em> (tính từ dài)</li>
+        <li><code>more/fewer/less and more/fewer/less + N</code> → <em>ngày càng nhiều/ít + danh từ</em></li>
+      </ul>
+      <div class="example">The city is getting <strong>bigger and bigger</strong>. (Thành phố ngày càng lớn)<br>
+      English is becoming <strong>more and more</strong> important.<br>
+      We have <strong>more and more</strong> homework.</div>
+
+      <p><strong>b) So sánh đồng tiến ("càng... càng..."):</strong></p>
+      <ul>
+        <li><code>The + so sánh hơn + S + V, the + so sánh hơn + S + V</code></li>
+        <li>Biến thể với danh từ: <code>The more/less/fewer + N + S + V, the more/less/fewer + N + S + V</code></li>
+      </ul>
+      <div class="example"><strong>The more</strong> you practice, <strong>the better</strong> you become.<br>
+      <strong>The less</strong> you worry, <strong>the happier</strong> you are.</div>
+
+      <p><strong>c) Bẫy hay gặp:</strong></p>
+      <ul>
+        <li>Nhấn mạnh so sánh hơn: thêm <code>much / far / a lot / a little</code> trước so sánh hơn.</li>
+        <div class="example">This car is <strong>much</strong> more expensive than that one.</div>
+        <li>Dùng <code>that / those of</code> để tránh lặp danh từ:</li>
+        <div class="example">The population of Hanoi is larger than <strong>that of</strong> Da Nang.</div>
+      </ul>
+    `,
+    explanations: [
+      { q: 'Giải thích dễ hiểu hơn', a: 'So sánh kép = "càng...càng...". Ví dụ: "The more you learn, the smarter you get" = "Bạn càng học nhiều, bạn càng thông minh." Cấu trúc luôn là: The + so sánh hơn + S + V, the + so sánh hơn + S + V.' },
+      { q: 'Cho thêm ví dụ ngắn', a: 'So sánh lặp: "It is getting colder and colder" (trời ngày càng lạnh). So sánh đồng tiến: "The earlier you sleep, the healthier you are" (bạn càng ngủ sớm, càng khỏe).' },
+      { q: 'Phân tích cấu trúc/công thức', a: 'Công thức so sánh kép: The + (so sánh hơn) + chủ ngữ + động từ, the + (so sánh hơn) + chủ ngữ + động từ. Nếu có danh từ: The more/less/fewer + N + S + V... Ví dụ: "The more money he earns, the more he spends."' }
+    ],
+    questions: [
+      { id: 't1q1', text: 'Chọn dạng đúng: "The city is becoming ___."', options: ['bigger and bigger', 'more big and more big', 'big and big', 'the biggest'], answer: 0, explain: 'Tính từ ngắn "big" dùng so sánh lặp: bigger and bigger.' },
+      { id: 't1q2', text: '"___ you study, ___ you will pass." (càng...càng)', options: ['The harder / the easier', 'Harder / easier', 'The hard / the easy', 'More hard / more easy'], answer: 0, explain: 'Cấu trúc: The + so sánh hơn + S + V, the + so sánh hơn + S + V.' },
+      { id: 't1q3', text: 'Chọn câu đúng với "more and more":', options: ['English is becoming more and more important.', 'English is becoming important and important.', 'English is becoming more important and more.', 'English becomes more important more.'], answer: 0, explain: 'Tính từ dài dùng "more and more + adj".' },
+      { id: 't1q4', text: '"This book is ___ interesting than that one." (nhấn mạnh)', options: ['much more', 'more much', 'very more', 'too more'], answer: 0, explain: 'Dùng "much / far / a lot" trước so sánh hơn để nhấn mạnh.' },
+      { id: 't1q5', text: 'Câu nào đúng để tránh lặp danh từ?', options: ['The population of Hanoi is larger than Da Nang.', 'The population of Hanoi is larger than that of Da Nang.', 'The population of Hanoi is larger than those of Da Nang.', 'The population of Hanoi is more large than Da Nang.'], answer: 1, explain: 'Dùng "that of" thay cho "the population of" để tránh lặp.' },
+      { id: 't1q6', text: '"We have ___ homework than before." (ngày càng ít)', options: ['fewer and fewer', 'less and less', 'few and few', 'little and little'], answer: 1, explain: '"Homework" không đếm được → dùng "less and less".' },
+      { id: 't1q7', text: 'Chọn câu so sánh kép đúng:', options: ['The more you practice, the better you become.', 'More you practice, better you become.', 'The most you practice, the best you become.', 'You practice more, you become better.'], answer: 0, explain: 'Đúng cấu trúc: The + so sánh hơn + S + V, the + so sánh hơn + S + V.' },
+      { id: 't1q8', text: 'Tìm lỗi sai: "She is more taller than her sister."', options: ['She is', 'more taller', 'than', 'her sister'], answer: 1, explain: '"Tall" là tính từ ngắn, dùng "taller", không dùng "more taller".' },
+      { id: 't1q9', text: '"The ___ we leave, the ___ we arrive."', options: ['early / soon', 'earlier / sooner', 'more early / more soon', 'earliest / soonest'], answer: 1, explain: 'So sánh kép dùng so sánh hơn: earlier / sooner.' },
+      { id: 't1q10', text: '"Prices are getting ___." (ngày càng cao)', options: ['higher and higher', 'more high and more high', 'high and high', 'the highest'], answer: 0, explain: '"High" là tính từ ngắn → higher and higher.' },
+      { id: 't1q11', text: 'Câu nào SAI?', options: ['The more you eat, the fatter you get.', 'The less you smoke, the healthier you are.', 'The more careful you drive, the fewer accidents happen.', 'The more you study, the more smarter you are.'], answer: 3, explain: 'Không dùng "more smarter" (vừa more vừa -er). Chỉ dùng "the smarter".' },
+      { id: 't1q12', text: '"___ money he earns, ___ he spends."', options: ['The more / the more', 'More / more', 'The most / the most', 'Much / much'], answer: 0, explain: 'So sánh đồng tiến với danh từ: The more + N + S + V, the more + S + V.' },
+      { id: 't1q13', text: '"Her English is getting ___." (ngày càng tốt hơn)', options: ['better and better', 'good and good', 'more good and more good', 'the best and the best'], answer: 0, explain: '"Good" → so sánh hơn "better" → better and better.' },
+      { id: 't1q14', text: 'Câu nào dùng "a little" đúng để nhấn mạnh?', options: ['This one is a little cheaper than that one.', 'This one is a little cheap than that one.', 'This one is cheaper a little than that one.', 'This one is more a little cheap than that one.'], answer: 0, explain: '"A little" đứng trước so sánh hơn: a little cheaper.' },
+      { id: 't1q15', text: '"The ___ the problem, the ___ it is to solve."', options: ['simpler / easier', 'simple / easy', 'more simple / more easy', 'simplest / easiest'], answer: 0, explain: 'So sánh kép với tính từ ngắn: simpler / easier.' }
+    ]
+  },
+  {
+    id: 'task2',
+    icon: '⏳',
+    title: 'Task 2: Thì nền tảng & Hiện tại hoàn thành mở rộng',
+    desc: 'Dấu hiệu thời gian, phân biệt QKĐ / QKTD / HTHT và cấu trúc Lớp 12',
+    lesson: `
+      <h3>📖 Ôn tập các thì nền tảng</h3>
+      <p><strong>1. Quá khứ đơn:</strong> hành động đã kết thúc hoàn toàn trong quá khứ.</p>
+      <div class="example">I <strong>went</strong> to school yesterday. / She <strong>visited</strong> her grandma last week.</div>
+
+      <p><strong>2. Quá khứ tiếp diễn:</strong> hành động đang xảy ra tại một thời điểm trong quá khứ.</p>
+      <div class="example">At 8pm yesterday, I <strong>was watching</strong> TV.</div>
+
+      <p><strong>3. Hiện tại hoàn thành:</strong> hành động bắt đầu trong quá khứ, kéo dài đến hiện tại hoặc có kết quả ở hiện tại.</p>
+      <div class="example">I <strong>have lived</strong> here for 5 years. / She <strong>has finished</strong> her homework.</div>
+
+      <h3>🔥 Trọng tâm Lớp 12</h3>
+      <ul>
+        <li><code>This is the first/second time + S + have/has + V3/ed</code> → <em>Đây là lần đầu/thứ hai... ai đó làm gì</em></li>
+        <div class="example">This is the first time I <strong>have visited</strong> Hue.</div>
+        <li><code>so far / up to now / lately / recently</code> → thường đi với hiện tại hoàn thành.</li>
+        <div class="example">So far, he <strong>has completed</strong> three projects.</div>
+        <li><code>for + khoảng thời gian</code> / <code>since + mốc thời gian</code></li>
+        <div class="example">I have studied English <strong>for</strong> 10 years. / <strong>Since</strong> 2015.</div>
+      </ul>
+      <p><strong>Bẫy hay gặp:</strong></p>
+      <ul>
+        <li><strong>Yesterday, last, ago</strong> → chỉ dùng quá khứ đơn, KHÔNG dùng hiện tại hoàn thành.</li>
+        <li><strong>Since / for + HTHT</strong>: "I have known her since 2020" (không dùng "I know").</li>
+      </ul>
+    `,
+    explanations: [
+      { q: 'Giải thích dễ hiểu hơn', a: 'Hiện tại hoàn thành = hành động bắt đầu trong quá khứ nhưng còn liên quan tới hiện tại. Ví dụ: "I have lost my keys" = tôi đã mất chìa khóa (và hiện giờ vẫn chưa tìm thấy).' },
+      { q: 'Cho thêm ví dụ ngắn', a: 'This is the second time I have eaten sushi. (Đây là lần thứ hai tôi ăn sushi). Up to now, she has written 5 books.' },
+      { q: 'Phân tích cấu trúc/công thức', a: 'Công thức HTHT: S + have/has + V3/ed. Dấu hiệu: for, since, already, yet, ever, never, so far, up to now, lately, recently, this is the first/second time...' }
+    ],
+    questions: [
+      { id: 't2q1', text: '"This is the first time I ___ this dish."', options: ['eat', 'ate', 'have eaten', 'am eating'], answer: 2, explain: 'Cấu trúc "This is the first time + S + have/has + V3/ed".' },
+      { id: 't2q2', text: 'Dấu hiệu nào KHÔNG đi với hiện tại hoàn thành?', options: ['so far', 'up to now', 'yesterday', 'recently'], answer: 2, explain: '"Yesterday" là dấu hiệu quá khứ đơn, không dùng HTHT.' },
+      { id: 't2q3', text: '"She ___ here for 5 years."', options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, explain: '"For 5 years" là dấu hiệu HTHT: has lived.' },
+      { id: 't2q4', text: '"At 8pm yesterday, I ___ TV."', options: ['watch', 'watched', 'was watching', 'have watched'], answer: 2, explain: 'Hành động đang xảy ra tại thời điểm cụ thể trong QK → quá khứ tiếp diễn.' },
+      { id: 't2q5', text: 'Câu nào đúng?', options: ['I have seen him yesterday.', 'I saw him yesterday.', 'I have saw him yesterday.', 'I seen him yesterday.'], answer: 1, explain: '"Yesterday" → quá khứ đơn: I saw him yesterday.' },
+      { id: 't2q6', text: '"So far, he ___ three projects."', options: ['completes', 'completed', 'has completed', 'is completing'], answer: 2, explain: '"So far" → hiện tại hoàn thành.' },
+      { id: 't2q7', text: '"Since 2020, she ___ in Hanoi."', options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, explain: '"Since + mốc thời gian" → HTHT.' },
+      { id: 't2q8', text: 'Tìm lỗi sai: "I have known her since 5 years."', options: ['have known', 'her', 'since', '5 years'], answer: 2, explain: 'Sai giới từ: "for 5 years" (khoảng thời gian), "since 2020" (mốc thời gian).' },
+      { id: 't2q9', text: '"Up to now, they ___ many books."', options: ['read', 'are reading', 'have read', 'were reading'], answer: 2, explain: '"Up to now" → HTHT.' },
+      { id: 't2q10', text: '"This is the second time she ___ this song."', options: ['sings', 'sang', 'has sung', 'is singing'], answer: 2, explain: 'Cấu trúc "This is the second time + S + has/have + V3/ed".' },
+      { id: 't2q11', text: 'Câu nào SAI?', options: ['I have lived here for 10 years.', 'I have lived here since 2013.', 'I lived here since 2013
